@@ -36,7 +36,7 @@ Image-Classifier-Desktop-App/
 │
 ├── model/
 ├── server/
-├── src/
+├── ui/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
