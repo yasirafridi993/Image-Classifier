@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-multipart
+joblib
+numpy
+opencv-python<5
+PyWavelets
+scikit-learn

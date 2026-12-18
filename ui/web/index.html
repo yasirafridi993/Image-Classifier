@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Identify sports personalities with a private, local image classifier.">
+  <meta name="theme-color" content="#0A1020">
+  <title>Vision Lab · Sports Image Classifier</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <aside class="side-rail" aria-label="Primary navigation">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9Zm0 3.2A5.8 5.8 0 1 1 6.2 12 5.8 5.8 0 0 1 12 6.2Zm0 2.1A3.7 3.7 0 1 0 15.7 12 3.7 3.7 0 0 0 12 8.3Z"/></svg></div>
+      <div><strong>VISION</strong><span>SPORTS INTELLIGENCE</span></div>
+    </div>
+    <p class="rail-label">WORKSPACE</p>
+    <div class="rail-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 3.4A6.6 6.6 0 1 1 5.4 12 6.6 6.6 0 0 1 12 5.4Zm0 4.1A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Z"/></svg>Classifier</div>
+    <div class="rail-bottom">
+      <div class="privacy-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.1 3.4 9.9 8 11 4.6-1.1 8-5.9 8-11V5l-8-3Zm0 2.2 6 2.2v4.7c0 4.1-2.6 8-6 9.1-3.4-1.1-6-5-6-9.1V6.4l6-2.2Z"/></svg>
+        <strong>Private by design</strong>
+        <span>Images are analyzed by your local server.</span>
+      </div>
+      <p>VISION LAB · 01</p>
+    </div>
+  </aside>
+
+  <main class="main-shell">
+    <div class="content">
+      <header class="top-bar">
+        <div class="mobile-brand brand">
+          <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9Zm0 3.2A5.8 5.8 0 1 1 6.2 12 5.8 5.8 0 0 1 12 6.2Zm0 2.1A3.7 3.7 0 1 0 15.7 12 3.7 3.7 0 0 0 12 8.3Z"/></svg></div>
+          <div><strong>VISION</strong><span>SPORTS INTELLIGENCE</span></div>
+        </div>
+        <div class="top-actions">
+          <div class="status-pill connecting" id="apiStatus" role="status"><span class="status-dot"></span><span id="statusText">CONNECTING</span></div>
+          <div class="avatar" aria-label="User"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg></div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow">AI-POWERED IMAGE RECOGNITION</div>
+        <h1>Meet the face.<br><span>Know the name.</span></h1>
+        <p>Upload a portrait to identify a sports personality with your local AI model.</p>
+      </section>
+
+      <section class="workspace">
+        <article class="panel source-panel">
+          <div class="section-heading">
+            <div class="section-eyebrow">01 / SOURCE IMAGE</div>
+            <h2>Choose a portrait</h2>
+            <p>A clear, front-facing photo gives the best result.</p>
+          </div>
+          <input id="imageInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.jfif" hidden>
+          <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Choose an image">
+            <div class="drop-empty" id="dropEmpty">
+              <div class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v6H5v-6H3v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2ZM11 4v8H7l5 5 5-5h-4V4h-2Z"/></svg></div>
+              <strong>Select an image to get started</strong>
+              <span>JPG, PNG or WebP · up to 20 MB</span>
+              <button class="browse-button" id="browseButton" type="button">Browse files</button>
+            </div>
+            <div class="preview" id="preview" hidden>
+              <img id="previewImage" alt="Selected portrait preview">
+              <div class="preview-overlay"></div>
+              <button class="edit-button" id="editButton" type="button" title="Choose another image" aria-label="Choose another image"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.54a1 1 0 0 0 0-1.42l-2-2a1 1 0 0 0-1.42 0l-1.56 1.56 3.75 3.75 1.23-1.89Z"/></svg></button>
+              <div class="preview-name" id="previewName"></div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="analyze-button" id="analyzeButton" type="button" disabled>
+              <svg id="analyzeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.55 4.45L18 8l-4.45 1.55L12 14l-1.55-4.45L6 8l4.45-1.55L12 2Zm6 10 1 2.9L22 16l-3 1.1L18 20l-1-2.9L14 16l3-1.1L18 12ZM6 13l1.2 3.8L11 18l-3.8 1.2L6 23l-1.2-3.8L1 18l3.8-1.2L6 13Z"/></svg>
+              <span id="analyzeText">Analyze image</span>
+            </button>
+            <button class="remove-button" id="removeButton" type="button" title="Remove image" aria-label="Remove image" hidden><svg viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4l-6.3 6.3-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3 1.4 1.4Z"/></svg></button>
+          </div>
+          <div class="error-message" id="errorMessage" role="alert" hidden><svg viewBox="0 0 24 24"><path d="M11 15h2v2h-2v-2Zm0-8h2v6h-2V7Zm1-5a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8Z"/></svg><span id="errorText"></span></div>
+        </article>
+
+        <article class="panel result-panel">
+          <div id="waitingResult">
+            <div class="section-heading">
+              <div class="section-eyebrow">02 / ANALYSIS</div>
+              <h2>Your result</h2>
+              <p>The prediction and confidence scores appear here.</p>
+            </div>
+            <div class="waiting-box">
+              <div class="waiting-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18v-2H5V3H3Zm4 14h2V9H7v8Zm4 0h2V5h-2v12Zm4 0h2v-6h-2v6Zm4 0h2V7h-2v10Z"/></svg></div>
+              <strong>Ready when you are</strong>
+              <span>Choose a photo and run the analysis.</span>
+            </div>
+            <div class="local-note"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"/></svg>Results stay on this device.</div>
+          </div>
+          <div id="classificationResult" hidden></div>
+        </article>
+      </section>
+
+      <footer>
+        <div class="footer-copy"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.1 3.4 9.9 8 11 4.6-1.1 8-5.9 8-11V5l-8-3Zm0 2.2 6 2.2v4.7c0 4.1-2.6 8-6 9.1-3.4-1.1-6-5-6-9.1V6.4l6-2.2Z"/></svg>Images are processed locally and are not stored by the app.</div>
+        <strong>VISION LAB</strong>
+      </footer>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

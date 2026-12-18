@@ -1,0 +1,3 @@
+PyWavelets
+opencv-python<5
+seaborn
